@@ -8,102 +8,440 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#1A1D1A; --paper:#FFFFFF; --green:#2E5E3E; --red:#A32B24;
-    --stone:#63695F; --rule:#D9DBD4; --wash:#F4F6F1; --flag:#FFF3C4;
+  :root {
+    --ink: #1A1D1A;
+    --paper: #FFFFFF;
+    --green: #2E5E3E;
+    --red: #A32B24;
+    --stone: #63695F;
+    --rule: #D9DBD4;
+    --wash: #F4F6F1;
+    --flag: #FFF3C4;
   }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Public Sans",-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.6;}
-  .wrap{max-width:840px;margin:0 auto;padding:0 24px 96px;}
 
-  .eyebrow{font-family:"Archivo",sans-serif;font-weight:600;font-size:12px;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 14px;}
-  h1{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(34px,6vw,52px);
-    line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;}
-  .standfirst{font-size:20px;line-height:1.5;color:var(--stone);margin:0;max-width:60ch;}
-  header.masthead{border-bottom:3px solid var(--ink);padding:40px 0 24px;margin-bottom:32px;}
+  * {
+    box-sizing: border-box;
+  }
 
-  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em;
-    margin:56px 0 8px;padding-top:20px;border-top:1px solid var(--rule);}
-  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:19px;margin:30px 0 6px;}
-  p{margin:0 0 16px;max-width:68ch;}
-  ul{margin:0 0 16px;padding-left:22px;max-width:68ch;}
-  li{margin-bottom:7px;}
-  a{color:var(--green);}
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", -apple-system, Segoe UI, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
 
-  .alert{border:3px solid var(--ink);padding:24px 26px;margin:0 0 12px;}
-  .alert .kicker{font-family:"Archivo",sans-serif;font-weight:700;font-size:11px;
-    letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 8px;}
-  .alert h2{font-size:27px;margin:0 0 10px;border:none;padding:0;}
-  .alert p:last-child{margin-bottom:0;}
-  .deadline{font-family:"Archivo",sans-serif;font-weight:700;font-size:20px;}
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
 
-  /* The whole job, in three moves — conceptual model up front */
-  .job{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:2px solid var(--ink);
-    margin:18px 0 0;padding-top:16px;}
-  .job > div{padding:0 18px 0 0;}
-  .job .n{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--green);margin:0 0 4px;}
-  .job p{font-size:15px;line-height:1.45;margin:0;}
+  .eyebrow {
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 14px;
+  }
 
-  .fork{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);margin:32px 0 10px;}
-  .fork > div{padding:22px 22px 26px;}
-  .fork > div:first-child{border-right:2px solid var(--ink);}
-  .fork-label{font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--stone);margin:0 0 6px;}
-  .fork-verdict{font-family:"Archivo",sans-serif;font-weight:700;font-size:30px;line-height:1.05;margin:0 0 4px;}
-  .fork-verdict.tie{color:var(--green);} .fork-verdict.notie{color:var(--red);}
-  .fork-who{font-size:15px;color:var(--stone);margin:0 0 16px;}
-  .fork svg{width:100%;height:auto;display:block;margin-bottom:14px;}
-  .fork img{width:100%;height:auto;display:block;margin-bottom:14px;border:1px solid var(--rule);}
-  .fork ul{font-size:15px;padding-left:18px;margin-bottom:0;}
-  .fork li{margin-bottom:5px;}
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -.02em;
+    margin: 0 0 16px;
+  }
 
-  figure{margin:28px 0;}
-  figure svg{width:100%;height:auto;display:block;border:1px solid var(--rule);}
-  figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);}
-  figcaption{font-size:14px;color:var(--stone);margin-top:10px;line-height:1.45;}
+  .standfirst {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--stone);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  header.masthead {
+    border-bottom: 3px solid var(--ink);
+    padding: 40px 0 24px;
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -.01em;
+    margin: 56px 0 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    margin: 30px 0 6px;
+  }
+
+  p {
+    margin: 0 0 16px;
+    max-width: 68ch;
+  }
+
+  ul {
+    margin: 0 0 16px;
+    padding-left: 22px;
+    max-width: 68ch;
+  }
+
+  li {
+    margin-bottom: 7px;
+  }
+
+  a {
+    color: var(--green);
+  }
+
+  .alert {
+    border: 3px solid var(--ink);
+    padding: 24px 26px;
+    margin: 0 0 12px;
+  }
+
+  .alert .kicker {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin: 0 0 8px;
+  }
+
+  .alert h2 {
+    font-size: 27px;
+    margin: 0 0 10px;
+    border: none;
+    padding: 0;
+  }
+
+  .alert p:last-child {
+    margin-bottom: 0;
+  }
+
+  .deadline {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  /* Conceptual model up front */
+  .job {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 2px solid var(--ink);
+    margin: 18px 0 0;
+    padding-top: 16px;
+  }
+
+  .job > div {
+    padding: 0 18px 0 0;
+  }
+
+  .job .n {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin: 0 0 4px;
+  }
+
+  .job p {
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .fork {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--ink);
+    margin: 32px 0 10px;
+  }
+
+  .fork > div {
+    padding: 22px 22px 26px;
+  }
+
+  .fork > div:first-child {
+    border-right: 2px solid var(--ink);
+  }
+
+  .fork-label {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin: 0 0 6px;
+  }
+
+  .fork-verdict {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.05;
+    margin: 0 0 4px;
+  }
+
+  .fork-verdict.tie {
+    color: var(--green);
+  }
+
+  .fork-verdict.notie {
+    color: var(--red);
+  }
+
+  .fork-who {
+    font-size: 15px;
+    color: var(--stone);
+    margin: 0 0 16px;
+  }
+
+  .fork svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .fork img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 14px;
+    border: 1px solid var(--rule);
+  }
+
+  .fork ul {
+    font-size: 15px;
+    padding-left: 18px;
+    margin-bottom: 0;
+  }
+
+  .fork li {
+    margin-bottom: 5px;
+  }
+
+  figure {
+    margin: 28px 0;
+  }
+
+  figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--rule);
+  }
+
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--rule);
+  }
+
+  figcaption {
+    font-size: 14px;
+    color: var(--stone);
+    margin-top: 10px;
+    line-height: 1.45;
+  }
 
   /* DO / DON'T photo pair */
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0;}
-  .pair figure{margin:0;}
-  .pair .tag{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
-  .pair .tag svg{width:26px;height:26px;border:none;flex:none;}
-  .pair .tag span{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;}
-  .pair .do .tag span{color:var(--green);}
-  .pair .dont .tag span{color:var(--red);}
-  .pair .do img{border:3px solid var(--green);}
-  .pair .dont img{border:3px solid var(--red);}
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 28px 0;
+  }
 
-  .callout{background:var(--wash);border-left:4px solid var(--ink);padding:20px 22px;margin:28px 0;}
-  .callout p:last-child{margin-bottom:0;}
-  .no{border-left:4px solid var(--red);padding:4px 0 4px 20px;margin:24px 0;}
+  .pair figure {
+    margin: 0;
+  }
+
+  .pair .tag {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  .pair .tag svg {
+    width: 26px;
+    height: 26px;
+    border: none;
+    flex: none;
+  }
+
+  .pair .tag span {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: .05em;
+  }
+
+  .pair .do .tag span {
+    color: var(--green);
+  }
+
+  .pair .dont .tag span {
+    color: var(--red);
+  }
+
+  .pair .do img {
+    border: 3px solid var(--green);
+  }
+
+  .pair .dont img {
+    border: 3px solid var(--red);
+  }
+
+  .callout {
+    background: var(--wash);
+    border-left: 4px solid var(--ink);
+    padding: 20px 22px;
+    margin: 28px 0;
+  }
+
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  .no {
+    border-left: 4px solid var(--red);
+    padding: 4px 0 4px 20px;
+    margin: 24px 0;
+  }
 
   /* Self-check list */
-  .check{border:2px solid var(--green);padding:24px 26px;margin:32px 0;}
-  .check h2{border:none;padding:0;margin:0 0 14px;font-size:24px;}
-  .check ul{list-style:none;padding-left:0;margin-bottom:0;}
-  .check li{padding-left:34px;position:relative;margin-bottom:10px;}
-  .check li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;
-    border:2.5px solid var(--green);}
+  .check {
+    border: 2px solid var(--green);
+    padding: 24px 26px;
+    margin: 32px 0;
+  }
 
-  table{border-collapse:collapse;width:100%;margin:24px 0;font-size:15px;}
-  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;}
-  th{font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;
-    text-transform:uppercase;border-bottom:2px solid var(--ink);}
-  td:first-child{font-weight:600;width:36%;}
+  .check h2 {
+    border: none;
+    padding: 0;
+    margin: 0 0 14px;
+    font-size: 24px;
+  }
 
-  .contact{border:2px solid var(--ink);padding:26px;margin-top:48px;}
-  .contact .num{font-family:"Archivo",sans-serif;font-weight:700;font-size:26px;margin:0 0 4px;}
-  .contact p{margin-bottom:6px;}
-  .flag{background:var(--flag);border-bottom:2px solid #C9A227;padding:1px 5px;font-weight:600;}
+  .check ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
 
-  @media (max-width:640px){
-    .fork{grid-template-columns:1fr;}
-    .fork > div:first-child{border-right:none;border-bottom:2px solid var(--ink);}
-    .job{grid-template-columns:1fr;gap:14px;}
-    .pair{grid-template-columns:1fr;}
+  .check li {
+    padding-left: 34px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .check li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--green);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 24px 0;
+    font-size: 15px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  td:first-child {
+    font-weight: 600;
+    width: 36%;
+  }
+
+  .contact {
+    border: 2px solid var(--ink);
+    padding: 26px;
+    margin-top: 48px;
+  }
+
+  .contact .num {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    margin: 0 0 4px;
+  }
+
+  .contact p {
+    margin-bottom: 6px;
+  }
+
+  .flag {
+    background: var(--flag);
+    border-bottom: 2px solid #C9A227;
+    padding: 1px 5px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .fork {
+      grid-template-columns: 1fr;
+    }
+    .fork > div:first-child {
+      border-right: none;
+      border-bottom: 2px solid var(--ink);
+    }
+    .job {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .pair {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -112,34 +450,34 @@
 
 <header class="masthead">
   <p class="eyebrow">Village of Burr Ridge · Public Works</p>
-  <h1>Storm brush pickup:<br>what to do with fallen branches</h1>
+  <h1>Storm Brush Pickup:<br>What to Do with Fallen Branches</h1>
   <p class="standfirst">Village crews are collecting storm debris from the July 27 storm this week. Here's exactly what to put out, how to stack it, and when it has to be at the street.</p>
 </header>
 
 <div class="alert">
-  <p class="kicker">Special collection · storm of July 27, 2026</p>
-  <h2>Special Village storm debris collection</h2>
+  <p class="kicker">Special Collection · Storm of July 27, 2026</p>
+  <h2>Special Village Storm Debris Collection</h2>
   <p>Move large fallen tree limbs and branches from your yard out to the roadside <strong>as soon as you can</strong>.</p>
   <p><span class="deadline">All tree debris must be at the street no later than 7:00 a.m. Friday, July 31.</span></p>
   <p>Crews are collecting storm debris throughout the week and will finish by Friday. <strong>Don't wait for the deadline</strong> — your street may be reached earlier in the week, and crews do not come back once they've passed.</p>
   <div class="job">
     <div>
-      <p class="n">1 · Drag it out</p>
+      <p class="n">1 · Drag It Out</p>
       <p>Move big branches to the parkway — the grass strip between the curb and the sidewalk.</p>
     </div>
     <div>
-      <p class="n">2 · Stack it loose</p>
-      <p>All branches the same direction, cut ends toward the street. <strong>Do not tie anything.</strong></p>
+      <p class="n">2 · Stack It Loose</p>
+      <p>All branches in the same direction, cut ends toward the street. <strong>Do not tie anything.</strong></p>
     </div>
     <div>
-      <p class="n">3 · Done by 7 a.m. Friday</p>
-      <p>Earlier is better. One pass per street — crews don't return.</p>
+      <p class="n">3 · Done by 7:00 A.M. Friday</p>
+      <p>Earlier is better. One pass per street — crews do not return.</p>
     </div>
   </div>
 </div>
 <p>This collection is for the <strong>larger branches</strong> — the ones too big to bundle. <strong>Do not tie storm brush.</strong> Anything small enough to tie into a bundle should go out with your weekly landscape waste instead, tied, on your regular Groot day.</p>
 
-<h2>Step 1: Whose tree was it?</h2>
+<h2>Step 1: Whose Tree Was It?</h2>
 <p>The parkway is the strip of grass between the curb and the sidewalk. It's Village right-of-way — trees planted there are Village trees. Everything behind the sidewalk is private property.</p>
 
 <figure>
@@ -187,7 +525,7 @@
   </g>
 
   <path d="M6 380 L6 390 L585 390 L585 380" stroke="#2E5E3E" stroke-width="2.5" fill="none"/>
-  <text x="295" y="376" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#2E5E3E">Village right-of-way — stack brush here</text>
+  <text x="295" y="376" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#2E5E3E">Village right-of-way — Stack brush here</text>
   <text x="701" y="384" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#63695F">Crews do not enter</text>
 </svg>
 <figcaption>Side view, street on the left. Brush always goes on the parkway — never in the street, never across the sidewalk, never left in the yard for crews to come get.</figcaption>
@@ -198,33 +536,33 @@
   <figcaption>What it looks like on the ground: a storm limb down on the parkway — the Village strip between the sidewalk and the curb.</figcaption>
 </figure>
 
-<h3>A Village parkway tree lost a limb</h3>
+<h3>A Village Parkway Tree Lost a Limb</h3>
 <p>Let Public Works know and crews will take care of it — including a limb still hanging in the tree. You don't need to cut it up, move it, or hire anyone.</p>
 
-<h3>A tree on your property lost a limb</h3>
+<h3>A Tree on Your Property Lost a Limb</h3>
 <p>Cleanup and disposal are the property owner's responsibility — including a broken limb still hanging in the tree, which should be handled by a licensed tree service before it falls. The Village does not enter private property to collect debris, and does not remove fallen trees, trunks, stumps, or root balls from private yards. Branches you cut and drag to the parkway yourself can go out with this week's collection; a whole downed tree is a job for a licensed tree service.</p>
 
-<h2>Step 2: Small enough to tie into a bundle?</h2>
+<h2>Step 2: Is It Small Enough to Tie into a Bundle?</h2>
 <p>One question sorts everything: <strong>could you tie it into a bundle?</strong> If yes, it's landscape waste — it goes with Groot, tied, on your regular day. If no, it's storm brush — it goes to the parkway now, loose. The two piles have <em>opposite</em> rules about tying, and this is the single most common mix-up.</p>
 
 <div class="fork">
   <div>
-    <p class="fork-label">Yes — small stuff</p>
-    <p class="fork-verdict tie">Tie it.</p>
+    <p class="fork-label">YES — SMALL MATERIAL</p>
+    <p class="fork-verdict tie">Tie It.</p>
     <p class="fork-who">Groot weekly landscape waste, on your regular garbage day</p>
     <img src="https://lh3.googleusercontent.com/d/173bw5NcynZICIY9_tBk1lhQ66r9p8XHs" alt="Small branches tied into neat bundles with twine, set out at the curb for Groot landscape waste collection.">
     <ul>
-      <li>Small branches, twigs, leaves, clippings</li>
-      <li>Bundles no longer than 4 ft, no more than 3 ft across</li>
-      <li>Two ties of biodegradable twine per bundle</li>
-      <li>Nothing over 50 lbs</li>
-      <li>Loose material in paper yard waste bags (33 gal max) or a container marked "Yard Waste Only"</li>
-      <li>Never plastic bags — they will be left behind</li>
+      <li>Small branches, twigs, leaves, clippings.</li>
+      <li>Bundles no longer than 4 ft long, no more than 3 ft across.</li>
+      <li>Two ties of biodegradable twine per bundle.</li>
+      <li>Nothing over 50 lbs per bundle.</li>
+      <li>Loose material in paper yard waste bags (33 gal max) or a container marked "Yard Waste Only".</li>
+      <li>Never use plastic bags — they will be left behind.</li>
     </ul>
   </div>
   <div>
-    <p class="fork-label">No — big stuff</p>
-    <p class="fork-verdict notie">Don't tie it.</p>
+    <p class="fork-label">NO — LARGE MATERIAL</p>
+    <p class="fork-verdict notie">Don't Tie It.</p>
     <p class="fork-who">Village storm collection, this week only</p>
     <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Large loose branches stacked in the same direction with cut ends aligned, no twine.">
       <rect width="320" height="150" fill="#F4F6F1"/>
@@ -240,17 +578,17 @@
       <text x="160" y="136" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="14" font-weight="600" fill="#2E5E3E">Cut ends lined up toward the street</text>
     </svg>
     <ul>
-      <li>Branches too big to bundle</li>
-      <li>Stacked loose, all in the same direction</li>
-      <li>No twine, no string, no wire — equipment can't handle bound piles</li>
-      <li>No nails, staples, or metal of any kind</li>
-      <li>Not for brush cut by a contractor</li>
+      <li>Branches too big to bundle.</li>
+      <li>Stacked loose, all in the same direction.</li>
+      <li>No twine, no string, no wire — equipment cannot handle bound piles.</li>
+      <li>No nails, staples, or metal of any kind.</li>
+      <li>Not for brush cut by a commercial contractor.</li>
     </ul>
   </div>
 </div>
 <p style="font-size:15px;color:var(--stone);">If it qualifies for Groot, put it out the Groot way — tied, on your regular day. Only the big, un-bundleable branches belong in the storm pile.</p>
 
-<h2>Step 3: Stack it where crews can reach it</h2>
+<h2>Step 3: Stack It Where Crews Can Reach It</h2>
 
 <figure>
   <img src="https://lh3.googleusercontent.com/d/1R7Bri_hqbkWfNhyvmmqqVPeJG7mxfnoU" alt="Large storm branches stacked loose and untied on the parkway, all running the same direction with cut ends toward the street.">
@@ -261,7 +599,7 @@
 <svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two overhead views. Left: brush correctly stacked on the parkway parallel to the curb and clear of a tree and hydrant. Right: brush wrongly piled across the sidewalk, against a hydrant and out into the street.">
   <rect width="820" height="430" fill="#FFFFFF"/>
 
-  <!-- LEFT: DO -->
+  <!-- LEFT: DO THIS -->
   <g>
     <rect x="0" y="46" width="400" height="46" fill="#FFFFFF"/>
     <rect x="0" y="92" width="400" height="34" fill="#D6D8D1"/>
@@ -288,19 +626,19 @@
       <line x1="82" y1="268" x2="120" y2="268"/><line x1="82" y1="262" x2="82" y2="274"/><line x1="120" y1="262" x2="120" y2="274"/>
       <line x1="298" y1="268" x2="338" y2="268"/><line x1="298" y1="262" x2="298" y2="274"/><line x1="338" y1="262" x2="338" y2="274"/>
     </g>
-    <text x="101" y="292" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" font-weight="700" fill="#2E5E3E">3 ft</text>
-    <text x="318" y="292" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" font-weight="700" fill="#2E5E3E">3 ft</text>
-    <text x="208" y="178" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="13" font-weight="700" fill="#2E5E3E">Parallel to the curb · cut ends to the street</text>
+    <text x="101" y="292" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" font-weight="700" fill="#2E5E3E">3 FT</text>
+    <text x="318" y="292" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="12" font-weight="700" fill="#2E5E3E">3 FT</text>
+    <text x="208" y="178" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="13" font-weight="700" fill="#2E5E3E">Parallel to the curb · Cut ends to the street</text>
     <circle cx="22" cy="24" r="13" fill="#2E5E3E"/>
     <path d="M16 24 L20 29 L28 19" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="44" y="31" font-family="Archivo,sans-serif" font-size="20" font-weight="700" fill="#2E5E3E">DO THIS</text>
-    <text x="14" y="394" font-family="Public Sans,sans-serif" font-size="13" fill="#4A4F48">Clear of the tree, the hydrant and the walk.</text>
+    <text x="14" y="394" font-family="Public Sans,sans-serif" font-size="13" fill="#4A4F48">Clear of the tree, the hydrant and the sidewalk.</text>
     <text x="14" y="412" font-family="Public Sans,sans-serif" font-size="13" fill="#4A4F48">One tidy stack, branches all the same direction.</text>
   </g>
 
   <line x1="410" y1="8" x2="410" y2="422" stroke="#D9DBD4" stroke-width="2"/>
 
-  <!-- RIGHT: DON'T -->
+  <!-- RIGHT: NOT THIS -->
   <g transform="translate(420,0)">
     <rect x="0" y="46" width="400" height="46" fill="#FFFFFF"/>
     <rect x="0" y="92" width="400" height="34" fill="#D6D8D1"/>
@@ -310,111 +648,92 @@
     <line x1="0" y1="92" x2="400" y2="92" stroke="#9AA096" stroke-width="1.5"/>
     <line x1="0" y1="126" x2="400" y2="126" stroke="#9AA096" stroke-width="1.5"/>
     <text x="14" y="72" font-family="Archivo,sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#9AA096">PRIVATE LAWN</text>
-    <text x="14" y="114" font-family="Archivo,sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#63695F">SIDEWALK</text>
+    <text x="14" y="114" font-family="Archivo,sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#A32B24">SIDEWALK — BLOCKED!</text>
     <text x="14" y="146" font-family="Archivo,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#2E5E3E">PARKWAY</text>
-    <text x="14" y="306" font-family="Archivo,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#63695F">STREET</text>
+    <text x="14" y="306" font-family="Archivo,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#A32B24">STREET — BLOCKED!</text>
+    
     <circle cx="56" cy="200" r="24" fill="#2E5E3E"/>
-    <g transform="translate(196,186)">
+    <g transform="translate(344,186)">
       <rect x="0" y="6" width="16" height="24" rx="3" fill="#A32B24"/>
       <rect x="-6" y="0" width="28" height="8" rx="3" fill="#A32B24"/>
     </g>
-    <g stroke="#1A1D1A" stroke-width="5" stroke-linecap="round">
-      <line x1="132" y1="104" x2="228" y2="184"/>
-      <line x1="176" y1="98" x2="196" y2="216"/>
-      <line x1="118" y1="170" x2="262" y2="238"/>
-      <line x1="150" y1="240" x2="286" y2="198"/>
-      <line x1="164" y1="262" x2="308" y2="308"/>
-      <line x1="200" y1="294" x2="330" y2="268"/>
-      <line x1="228" y1="216" x2="244" y2="314"/>
-    </g>
+
+    <!-- Messy criss-crossed brush blocking sidewalk and street -->
     <g stroke="#A32B24" stroke-width="5" stroke-linecap="round">
-      <line x1="86" y1="98" x2="110" y2="122"/><line x1="110" y1="98" x2="86" y2="122"/>
-      <line x1="184" y1="172" x2="208" y2="196"/><line x1="208" y1="172" x2="184" y2="196"/>
-      <line x1="290" y1="290" x2="314" y2="314"/><line x1="314" y1="290" x2="290" y2="314"/>
+      <line x1="80" y1="100" x2="220" y2="300"/>
+      <line x1="100" y1="280" x2="360" y2="180"/>
+      <line x1="200" y1="110" x2="180" y2="290"/>
+      <line x1="140" y1="240" x2="350" y2="210"/>
+      <line x1="300" y1="170" x2="370" y2="220"/>
     </g>
-    <text x="252" y="128" font-family="Public Sans,sans-serif" font-size="13" font-weight="700" fill="#A32B24">Blocks the walk</text>
-    <text x="224" y="164" font-family="Public Sans,sans-serif" font-size="13" font-weight="700" fill="#A32B24">Buries the hydrant</text>
-    <text x="226" y="344" font-family="Public Sans,sans-serif" font-size="13" font-weight="700" fill="#A32B24">Spills into traffic</text>
+
     <circle cx="22" cy="24" r="13" fill="#A32B24"/>
-    <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
-      <line x1="16" y1="18" x2="28" y2="30"/><line x1="28" y1="18" x2="16" y2="30"/>
-    </g>
+    <path d="M16 18 L28 30 M28 18 L16 30" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
     <text x="44" y="31" font-family="Archivo,sans-serif" font-size="20" font-weight="700" fill="#A32B24">NOT THIS</text>
-    <text x="14" y="394" font-family="Public Sans,sans-serif" font-size="13" fill="#4A4F48">A criss-crossed pile spilling off the parkway</text>
-    <text x="14" y="412" font-family="Public Sans,sans-serif" font-size="13" fill="#4A4F48">will be passed over. Crews do not sort piles.</text>
+    <text x="14" y="394" font-family="Public Sans,sans-serif" font-size="13" fill="#A32B24">Blocks sidewalk, street, or fire hydrants.</text>
+    <text x="14" y="412" font-family="Public Sans,sans-serif" font-size="13" fill="#4A4F48">Messy criss-crossed pile, untidy or bound with wire.</text>
   </g>
 </svg>
-<figcaption>Overhead view, street at the bottom. Keep three feet of clearance around trees, hydrants, mailboxes, light poles, and parked cars so the equipment can reach the pile.</figcaption>
+<figcaption>Do not block sidewalks or streets, do not stack against hydrants or trees, and do not tie or tangle branches together.</figcaption>
 </figure>
 
-<div class="pair">
-  <figure class="do">
-    <div class="tag">
-      <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#2E5E3E"/><path d="M7 13 L11 18 L19 8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>DO THIS</span>
-    </div>
-    <img src="https://lh3.googleusercontent.com/d/1n8Tmisqda810eBwkT4ZurP2ec9j8a156" alt="A compliant brush stack on the parkway: untied branches all in one direction, clear of the sidewalk, street, tree and hydrant.">
-    <figcaption>On the parkway, untied, one direction, clear of everything. This pile gets picked up.</figcaption>
-  </figure>
-  <figure class="dont">
-    <div class="tag">
-      <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#A32B24"/><g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><line x1="8" y1="8" x2="18" y2="18"/><line x1="18" y1="8" x2="8" y2="18"/></g></svg>
-      <span>NOT THIS</span>
-    </div>
-    <img src="https://lh3.googleusercontent.com/d/1upzXEf_jFxpwqKtmIvTybLIGYt87TYk0" alt="A non-compliant brush pile: criss-crossed branches spilling off the parkway into the sidewalk and street.">
-    <figcaption>Criss-crossed, spilling off the parkway. Crews don't sort piles — this one gets passed over.</figcaption>
-  </figure>
-</div>
+<h2>Quick Comparison Guide</h2>
+<p>Refer to this summary table to ensure your waste is set out according to the correct program rules.</p>
 
-<div class="callout">
-  <p><strong>Be out by 7:00 a.m. on the first day of pickup.</strong> Crews make one pass per street. Once they've gone past your address, they do not come back.</p>
-</div>
-
-<h2>What the Village will not collect</h2>
-<div class="no">
-<ul>
-  <li>Whole fallen trees, trunks, stumps, or root balls</li>
-  <li>Anything cut by a contractor — this collection is for residents doing their own work</li>
-  <li>Lumber, treated or painted wood, rocks, dirt</li>
-  <li>Fences, sheds, decking, landscape timbers, playground equipment, or other storm-damaged property</li>
-  <li>Grass, leaves, or loose garden waste mixed into a brush pile</li>
-  <li>Construction debris or household trash</li>
-</ul>
-<p style="font-size:15px;color:var(--stone);">A pile with any of the above mixed in may be passed over entirely. Sort before you stack.</p>
-</div>
-
-<h2>If you have more than the Village can take</h2>
-<p>A large downed tree, a stump, or several truckloads of debris is a job for a licensed tree service or landscape contractor. Get on a company's schedule early — after a regional storm, crews book out fast. Whatever a contractor cuts, the contractor hauls: contractor-generated brush isn't eligible for Village pickup.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Special Storm Brush Collection</th>
+      <th>Weekly Groot Landscape Waste</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Eligible Materials</td>
+      <td>Large storm branches too big to tie</td>
+      <td>Twigs, small branches, grass, leaves</td>
+    </tr>
+    <tr>
+      <td>Preparation</td>
+      <td>Loose stack, cut ends facing street</td>
+      <td>Tied in bundles with twine or in yard waste bags</td>
+    </tr>
+    <tr>
+      <td>Tying Rule</td>
+      <td><strong>DO NOT TIE</strong> (Loose only)</td>
+      <td><strong>MUST BE TIED</strong> (Biodegradable twine)</td>
+    </tr>
+    <tr>
+      <td>Max Size & Weight</td>
+      <td>Reasonable tree branch sizes</td>
+      <td>Max 4 ft length, max 50 lbs weight per bundle</td>
+    </tr>
+    <tr>
+      <td>Pickup Schedule</td>
+      <td>Special single pass this week (By Fri 7:00 AM)</td>
+      <td>Regular weekly Groot collection day</td>
+    </tr>
+  </tbody>
+</table>
 
 <div class="check">
-  <h2>Before you go back inside, check your pile</h2>
+  <h2>Parkway Readiness Checklist</h2>
   <ul>
-    <li>Everything is on the <strong>parkway</strong> — nothing in the street, nothing on the sidewalk</li>
-    <li>Nothing is tied — no twine, string, or wire anywhere in the pile</li>
-    <li>Branches all run the same direction, cut ends toward the street</li>
-    <li>Three feet of clearance from trees, hydrants, mailboxes, poles, and parked cars</li>
-    <li>No leaves, grass, lumber, or trash mixed in</li>
-    <li>Small stuff pulled out, tied or bagged for your regular Groot day</li>
+    <li>Stack is located on the parkway grass strip between curb and sidewalk.</li>
+    <li>All branches are facing the same direction with cut ends toward the street.</li>
+    <li>Pile is completely untied and loose (no string, twine, wire, or rope).</li>
+    <li>Sidewalk and street pavement are 100% clear for pedestrians and traffic.</li>
+    <li>At least 3 feet of clear distance from fire hydrants, trees, and utility poles.</li>
+    <li>Set out before 7:00 a.m. Friday, July 31.</li>
   </ul>
 </div>
 
-<h2>Quick reference</h2>
-<table>
-  <tr><th>Situation</th><th>What to do</th></tr>
-  <tr><td>Storm debris this week</td><td>Large branches to the parkway now, untied. Everything must be at the street by 7:00 a.m. Friday, July 31 — crews work through the week, so earlier is better.</td></tr>
-  <tr><td>Small branches and twigs</td><td>Tie in bundles under 4 ft, or bag loose material in paper yard waste bags. Out with Groot on your regular garbage day.</td></tr>
-  <tr><td>Limb down from a parkway tree</td><td>Call Public Works so crews can log it.</td></tr>
-  <tr><td>Whole tree down in your yard</td><td>Property owner's responsibility. Hire a licensed tree service.</td></tr>
-  <tr><td>Stump or root ball</td><td>Not collected by any Village program.</td></tr>
-  <tr><td>Branch on a power line</td><td>Do not touch it. Call ComEd at 1-800-334-7661.</td></tr>
-  <tr><td>Tree blocking a street</td><td>Call Public Works. After hours, call the Police non-emergency line.</td></tr>
-</table>
-
 <div class="contact">
-  <p class="eyebrow" style="margin-bottom:10px;">Contact</p>
-  <p class="num">Public Works · (630) 654-8181</p>
-  <p>451 Commerce Street, Burr Ridge, IL 60527<br>Monday – Friday, 8:00 a.m. – 4:30 p.m.</p>
-  <p style="margin-top:16px;margin-bottom:0;font-size:15px;color:var(--stone);">Storm collection questions go to Public Works. For weekly refuse, recycling, and landscape waste, contact Groot at (708) 485-0900 or see the <a href="https://www.groot.com/locations/groot-south/village-of-burr-ridge">Burr Ridge collection page</a>.</p>
+  <h2>Questions? Contact Public Works</h2>
+  <p class="num">(630) 789-2333</p>
+  <p>Village of Burr Ridge Public Works Department</p>
+  <p>Hours: Monday – Friday, 7:00 a.m. – 3:30 p.m.</p>
 </div>
 
 </div>
